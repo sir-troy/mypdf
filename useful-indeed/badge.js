@@ -5,7 +5,7 @@
  * Every tool has, in this order:
  *   <link rel="stylesheet" href="useful-indeed/footer.css">   (in <head>)
  *   <script src="version-log.js"></script>                     (in <head>)
- *   <footer class="ui-foot"> … </footer>                         (end of <body>)
+ *   <footer class="ui-foot"> … </footer>                         (end of <body>; Dec 14 layout: kick + brand + side[nav, act, copy])
  *   <script src="useful-indeed/badge.js" defer></script>       (before </body>)
  */
 (function () {
@@ -145,10 +145,31 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
   }
 
+  // Full-screen tools that scroll: the footer sits at the end of the page and the small
+  // bottom-right button jumps down to it (hidden while the footer is on screen).
+  function jumper(foot) {
+    var pal = palette(foot);
+    var t = document.createElement("button");
+    t.type = "button"; t.className = "ui-foot-toggle";
+    t.setAttribute("aria-label", "Go to the useful-indeed footer: about, legal and version");
+    t.innerHTML = "<img src='" + BASE + "logo.svg' alt=''>";
+    foot.parentNode.insertBefore(t, foot.nextSibling);
+    if (!getComputedStyle(t).getPropertyValue("--ui-panel").trim()) t.style.setProperty("--ui-panel", pal.bg.replace("rgb(", "rgba(").replace(")", ",.55)"));
+    t.addEventListener("click", function () { foot.scrollIntoView({ behavior: "smooth", block: "end" }); });
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (es) { t.classList.toggle("ui-foot-toggle--away", es[0].isIntersecting); }, { threshold: 0.15 }).observe(foot);
+    }
+  }
+
   function mount() {
     var slots = document.querySelectorAll(".ui-foot");
     if (!slots.length) return;
     ensureCss();
+    if (!document.querySelector("link[href*='Instrument+Serif']")) {
+      var fl = document.createElement("link"); fl.rel = "stylesheet";
+      fl.href = "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=IBM+Plex+Mono:wght@400;500&display=block";
+      document.head.appendChild(fl);
+    }
 
     var dlg = null;
     function openLog(slot) {
@@ -176,22 +197,26 @@
 
     Array.prototype.forEach.call(slots, function (foot) {
       if (/\bui-foot--float\b/.test(foot.className)) floating(foot);
+      else if (/\bui-foot--jump\b/.test(foot.className)) jumper(foot);
       var nav = foot.querySelector(".ui-foot-nav");
-      if (nav && !nav.querySelector(".ui-tip")) {
+      var act = foot.querySelector(".ui-foot-act");
+      var before = act ? act.querySelector(".ui-foot-ver") : null;
+      function put(el) { if (act) act.insertBefore(el, before); else nav.appendChild(el); }
+      if (nav && !foot.querySelector(".ui-tip")) {
         var tip = document.createElement("a");
         tip.className = "ui-tip"; tip.href = KOFI; tip.target = "_blank"; tip.rel = "noopener";
         tip.title = "Like these free tools? Buy me a coffee on Ko-fi";
-        tip.innerHTML = "<span>Support</span><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z' fill='#ff5e5b'/><path d='M17 10.5h1.5a2.5 2.5 0 0 1 0 5H17' fill='none' stroke='#ff5e5b' stroke-width='2'/><path d='M10.5 16.5s-3-1.7-3-3.6c0-1 .8-1.6 1.6-1.6.6 0 1 .4 1.4.8.4-.4.8-.8 1.4-.8.8 0 1.6.6 1.6 1.6 0 1.9-3 3.6-3 3.6z' fill='#fff'/></svg>";
+        tip.innerHTML = "<svg viewBox='0 0 24 24' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='2.2' d='M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9zm13 1h1.5a2.5 2.5 0 0 1 0 5H17'/></svg><span>Support</span>";
         tip.addEventListener("click", function (e) { e.preventDefault(); openTip(foot); });
-        nav.appendChild(tip);
+        put(tip);
       }
-      if (nav && !nav.querySelector(".ui-soc")) {
+      if (nav && !foot.querySelector(".ui-soc")) {
         var soc = document.createElement("span");
         soc.className = "ui-soc"; soc.setAttribute("aria-label", "useful-indeed on social media");
         soc.innerHTML = SOCIAL.map(function (x) {
-          return "<a href='" + x[1] + "' target='_blank' rel='noopener' aria-label='" + x[0] + "' title='" + x[0] + "'><svg viewBox='0 0 24 24' aria-hidden='true'>" + x[2] + "</svg></a>";
+          return "<a class='ui-soc-" + ({ Facebook: "fb", Instagram: "ig", Telegram: "tg" })[x[0]] + "' href='" + x[1] + "' target='_blank' rel='noopener' aria-label='" + x[0] + "' title='" + x[0] + "'><svg viewBox='0 0 24 24' aria-hidden='true'>" + x[2] + "</svg></a>";
         }).join("");
-        nav.appendChild(soc);
+        put(soc);
       }
       var y = foot.querySelector("[data-ui-year]");
       if (y) y.textContent = Math.max(2026, new Date().getFullYear());
@@ -201,5 +226,62 @@
       b.addEventListener("click", function () { openLog(foot); });
     });
   }
+
+  // Theme-matched scrollbar for every tool (Dec 14 2026). Skipped when the page styles its own.
+  function toRGB(v) {
+    if (!v) return null;
+    var t = document.createElement("i"); t.style.color = v; t.style.display = "none";
+    document.body.appendChild(t); var c = parseRGB(getComputedStyle(t).color); t.remove();
+    return c && c.a > 0.05 ? c : null;
+  }
+  function ownScrollbar() {
+    var sheets = document.styleSheets;
+    for (var i = 0; i < sheets.length; i++) {
+      var href = sheets[i].href || "";
+      if (/useful-indeed\/footer\.css/.test(href)) continue;
+      var rules; try { rules = sheets[i].cssRules; } catch (e) { continue; }
+      for (var j = 0; rules && j < rules.length; j++) {
+        // only page-level scrollbar styling counts (html, body, :root or a bare ::-webkit-scrollbar)
+        var sel = rules[j].selectorText || "", txt = rules[j].cssText || "";
+        if (/(^|,)\s*(html|body|:root)?::-webkit-scrollbar(-thumb|-track)?\s*(,|$)/.test(sel)) return true;
+        if (/(^|,)\s*(html|body|:root)\s*(,|$)/.test(sel) && /scrollbar-color/.test(txt)) return true;
+      }
+    }
+    return false;
+  }
+  function mix(a, b, t) { return { r: Math.round(a.r + (b.r - a.r) * t), g: Math.round(a.g + (b.g - a.g) * t), b: Math.round(a.b + (b.b - a.b) * t) }; }
+  function sbColor(c, al) { return "rgba(" + c.r + "," + c.g + "," + c.b + "," + (al == null ? 1 : al) + ")"; }
+  function contrast(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function scrollbars() {
+    if (ownScrollbar()) return;
+    var root = document.documentElement, body = document.body;
+    var bg = parseRGB(getComputedStyle(body).backgroundColor);
+    if (!bg || bg.a < 0.9) bg = parseRGB(getComputedStyle(root).backgroundColor);
+    var fg = parseRGB(getComputedStyle(body).color) || { r: 20, g: 20, b: 20 };
+    if (!bg || bg.a < 0.9) bg = lum(fg) > 0.55 ? { r: 18, g: 18, b: 24 } : { r: 250, g: 250, b: 250 };
+    var rs = getComputedStyle(root), bs = getComputedStyle(body), acc = null;
+    var names = ["--accent", "--brand", "--primary", "--acc", "--a1", "--accent-color", "--theme", "--main", "--hi"];
+    for (var i = 0; i < names.length && !acc; i++) {
+      var v = (bs.getPropertyValue(names[i]) || rs.getPropertyValue(names[i])).trim();
+      var c = v && /^(#|rgb|hsl|oklch|oklab|lab|lch|color\()/i.test(v) ? toRGB(v) : null;
+      if (c && contrast(c, bg) >= 1.8) acc = c;
+    }
+    var thumb = acc || mix(bg, fg, 0.38), hover = acc || mix(bg, fg, 0.55);
+    root.style.setProperty("--ui-sb-track", sbColor(bg));
+    root.style.setProperty("--ui-sb-thumb", acc ? sbColor(acc, 0.75) : sbColor(thumb));
+    root.style.setProperty("--ui-sb-hover", acc ? sbColor(acc, 1) : sbColor(hover));
+    if (!root.classList.contains("ui-sb")) root.classList.add("ui-sb");
+  }
+  function initScrollbars() {
+    try { scrollbars(); } catch (e) {}
+    var tm = null, again = function () { clearTimeout(tm); tm = setTimeout(function () { try { scrollbars(); } catch (e) {} }, 120); };
+    try {
+      var mo = new MutationObserver(again);
+      mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme"] });
+      mo.observe(document.body, { attributes: true, attributeFilter: ["class", "data-theme"] });
+      if (window.matchMedia) { var mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", again); }
+    } catch (e) {}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initScrollbars); else initScrollbars();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
 })();

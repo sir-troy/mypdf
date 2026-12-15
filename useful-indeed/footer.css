@@ -1,52 +1,137 @@
-/* useful-indeed — shared footer (same on every tool). Master copy: /shared/useful-indeed/footer.css */
-.ui-foot{display:block;width:100%;box-sizing:border-box;margin:0;padding:0 24px;clear:both;position:relative;z-index:2;
+/* useful-indeed - shared footer (same on every tool). Master copy: /shared/useful-indeed/footer.css
+   Dec 14 2026 redesign: big "useful, indeed." wordmark on the left, links + support + socials + version log on the right.
+   Colours follow the page (currentColor), so it works on light, dark and coloured tools. */
+.ui-foot{display:block;width:100%;box-sizing:border-box;margin:0;padding:0 24px;clear:both;position:relative;z-index:2;isolation:isolate;
   color:inherit;background:transparent;text-align:left;
   font:500 13px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.01em;text-transform:none}
 .ui-foot *{box-sizing:border-box}
-.ui-foot-in{max-width:1180px;margin:0 auto;padding:22px 0 26px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px 28px;
+.ui-foot a,.ui-foot button{color:inherit;font:inherit;letter-spacing:inherit;text-transform:none;text-decoration:none;background:none;border:0;margin:0;padding:0;box-shadow:none;cursor:pointer;width:auto;height:auto;min-width:0;min-height:0}
+.ui-foot svg{display:block;flex:none}
+/* faint dot grid, fades out toward the top */
+.ui-foot::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(color-mix(in srgb,currentColor 16%,transparent) 1px,transparent 1.2px);background-size:18px 18px;
+  border-radius:inherit;-webkit-mask-image:linear-gradient(to top,#000 10%,transparent 95%);mask-image:linear-gradient(to top,#000 10%,transparent 95%)}
+
+.ui-foot-in{max-width:1180px;margin:0 auto;padding:34px 0 60px;container-type:inline-size;
+  display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 40px;align-items:end;
   border-top:1px solid color-mix(in srgb,currentColor 14%,transparent)}
-.ui-foot a,.ui-foot button{color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;background:none;margin:0;box-shadow:none}
-.ui-foot-brand{display:inline-flex;align-items:center;gap:10px;justify-self:start;opacity:.92;white-space:nowrap}
-.ui-foot-brand img{width:22px;height:22px;border-radius:6px;display:block;flex:none;box-shadow:0 0 0 1px color-mix(in srgb,currentColor 18%,transparent);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
-.ui-foot-brand:hover img{transform:rotate(-10deg) scale(1.1)}
-.ui-foot-brand b{font-weight:600}
-.ui-foot-nav{display:flex!important;position:static!important;background:none!important;padding:0!important;margin:0!important;border:0!important;flex-wrap:wrap;justify-content:center;gap:4px 22px}
-.ui-foot-nav a{opacity:.68;transition:opacity .2s;padding:0!important;margin:0!important;border:0!important;background:none!important;border-radius:0!important;width:auto!important;height:auto!important;display:inline!important;font-size:13px!important;font-weight:500!important}
-.ui-foot-nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
-.ui-foot-ver{justify-self:end;display:inline-flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap;
-  border:1px solid color-mix(in srgb,currentColor 22%,transparent)!important;border-radius:999px;padding:5px 13px 5px 10px;opacity:.85;transition:opacity .2s,border-color .2s}
-.ui-foot-ver::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.55}
-.ui-foot-ver:hover{opacity:1;border-color:currentColor!important}
-.ui-foot-ver:focus-visible,.ui-foot a:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:6px}
+
+/* left: kicker + big wordmark */
+.ui-foot-kick{grid-column:1;grid-row:1;align-self:start;display:inline-flex;align-items:center;gap:10px;
+  font:500 11px/1 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+.ui-foot-kick::before{content:"";width:22px;height:1px;background:currentColor}
+.ui-foot a.ui-foot-brand{grid-column:1;grid-row:2;display:flex!important;align-items:flex-end;gap:.12em;white-space:nowrap;margin-top:10px;
+  font-family:"Instrument Serif",Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;letter-spacing:-.035em;line-height:.82;
+  font-size:clamp(46px,7.6vw,106px);font-size:9.2cqi}
+.ui-foot-brand svg{width:.62em!important;height:.62em!important;margin-bottom:.05em;overflow:visible}
+.ui-foot-brand .ui-foot-u{stroke:currentColor}
+.ui-foot-brand .ui-foot-k{fill:currentColor}
+.ui-foot-brand .ui-foot-d{transform-box:fill-box;transform-origin:center}
+.ui-foot-brand:hover .ui-foot-d{animation:uiFootHop .55s cubic-bezier(.3,1.6,.5,1) both}
+.ui-foot-brand .ui-foot-d:nth-child(3n+1){animation-delay:.03s}.ui-foot-brand .ui-foot-d:nth-child(3n+2){animation-delay:.09s}.ui-foot-brand .ui-foot-d:nth-child(3n){animation-delay:.15s}
+@keyframes uiFootHop{0%{transform:none}40%{transform:translateY(-30%) scale(1.15)}100%{transform:none}}
+.ui-foot-w{position:relative}
+.ui-foot-w::after{content:"";position:absolute;left:.04em;right:.25em;bottom:-.06em;height:.035em;background:currentColor;
+  transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.ui-foot-brand:hover .ui-foot-w::after{transform:scaleX(1)}
+.ui-foot-brand .ui-foot-arr{font:400 .16em/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:0;align-self:flex-start;margin:.25em 0 0 .1em;opacity:.45;transition:transform .3s,opacity .3s}
+.ui-foot-brand:hover .ui-foot-arr{opacity:.9;transform:translate(.15em,-.15em)}
+
+/* right: links, actions, copyright */
+.ui-foot-side{grid-column:2;grid-row:1 / span 2;display:grid;justify-items:end;align-content:end;gap:16px;padding-bottom:6px;min-width:0}
+.ui-foot-nav{display:flex!important;position:static!important;background:none!important;padding:0!important;margin:0!important;border:0!important;
+  flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px 22px;
+  font:500 11.5px/1 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase}
+.ui-foot-nav a{position:relative!important;display:inline-block!important;opacity:.7;padding:4px 0!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;
+  font:inherit!important;letter-spacing:inherit!important;text-transform:inherit!important;line-height:1!important;width:auto!important;height:auto!important;transition:opacity .2s}
+.ui-foot-nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .3s}
+.ui-foot-nav a:hover{opacity:1}
+.ui-foot-nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.ui-foot-act{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;
+  padding-top:16px;border-top:1px dashed color-mix(in srgb,currentColor 25%,transparent)}
+.ui-foot a.ui-tip{display:inline-flex!important;align-items:center;gap:8px;height:34px;padding:0 16px 0 12px!important;border-radius:999px!important;font-weight:600;
+  color:#fff!important;background:#e5484d!important;opacity:1;transition:transform .2s,box-shadow .2s}
+.ui-foot a.ui-tip:hover{transform:translateY(-2px);box-shadow:0 6px 16px -6px #e5484d}
+.ui-foot a.ui-tip svg{width:17px!important;height:17px!important;transition:transform .3s}
+.ui-foot a.ui-tip:hover svg{transform:rotate(-12deg)}
+.ui-foot .ui-soc{display:inline-flex!important;align-items:center;gap:6px;margin:0 4px!important;padding:0!important;border:0!important}
+.ui-foot .ui-soc a{display:grid!important;place-items:center;width:34px!important;height:34px!important;line-height:0!important;border-radius:50%!important;padding:0!important;
+  border:1px solid color-mix(in srgb,currentColor 22%,transparent)!important;opacity:.85;transition:opacity .2s,transform .2s}
+.ui-foot .ui-soc a:hover{opacity:1;transform:translateY(-2px)}
+.ui-foot .ui-soc svg{width:15px!important;height:15px!important}
+.ui-foot .ui-soc a.ui-soc-fb,.ui-foot .ui-soc a.ui-soc-ig,.ui-foot .ui-soc a.ui-soc-tg{color:#fff!important;opacity:1;border:0!important;box-shadow:0 2px 6px -2px rgba(0,0,0,.35)}
+.ui-foot .ui-soc a.ui-soc-fb{background:#1877f2!important}
+.ui-foot .ui-soc a.ui-soc-ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)!important}
+.ui-foot .ui-soc a.ui-soc-tg{background:#26a5e4!important}
+.ui-foot .ui-soc a.ui-soc-fb svg{width:16px!important;height:16px!important}
+.ui-foot .ui-soc a.ui-soc-tg svg{margin-left:-1px}
+.ui-foot .ui-foot-ver{display:inline-flex!important;align-items:center;gap:9px;height:34px;white-space:nowrap;padding:0 15px 0 12px!important;border-radius:999px!important;
+  border:1px solid color-mix(in srgb,currentColor 22%,transparent)!important;opacity:.9;transition:border-color .2s,opacity .2s}
+.ui-foot .ui-foot-ver:hover{opacity:1;border-color:currentColor!important}
+.ui-foot .ui-foot-ver::before{content:"";width:7px;height:7px;border-radius:50%;background:#16a34a;animation:uiFootPulse 2.4s infinite}
+@keyframes uiFootPulse{0%{box-shadow:0 0 0 0 #16a34a66}70%{box-shadow:0 0 0 6px #16a34a00}100%{box-shadow:0 0 0 0 #16a34a00}}
+.ui-foot-copy{font:400 11.5px/1.4 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;opacity:.6}
+.ui-foot a:focus-visible,.ui-foot button:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){.ui-foot *,.ui-foot *::before,.ui-foot *::after{animation:none!important;transition:none!important}}
+
+/* medium widths (narrow cards, tablets): wordmark on top, links underneath */
+@container (max-width:960px){
+  .ui-foot-kick,.ui-foot a.ui-foot-brand,.ui-foot-side{grid-column:1 / -1;grid-row:auto}
+  .ui-foot a.ui-foot-brand{font-size:12.5cqi}
+  .ui-foot-side{justify-items:start;margin-top:26px;padding-bottom:0}
+  .ui-foot-nav,.ui-foot-act{justify-content:flex-start}
+}
 @media (max-width:720px){
   .ui-foot{padding:0 18px}
-  .ui-foot-in{grid-template-columns:1fr;justify-items:center;text-align:center;gap:14px;padding:20px 0 24px}
-  .ui-foot-brand,.ui-foot-ver{justify-self:center}
+  .ui-foot-nav{gap:8px 16px;letter-spacing:.08em}
+  .ui-foot-in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;justify-items:center;text-align:center;gap:0;padding:30px 0 44px}
+  .ui-foot-kick,.ui-foot a.ui-foot-brand,.ui-foot-side{grid-column:1;grid-row:auto}
+  .ui-foot a.ui-foot-brand{font-size:clamp(40px,14.5vw,84px);font-size:15cqi;margin:12px 0 26px}
+  .ui-foot-side{justify-items:center;margin-top:0}
+  .ui-foot-nav,.ui-foot-act{justify-content:center}
 }
 
-/* Floating variant — for full-screen tools (e.g. Stilldusk): the footer opens from a small button, bottom-right */
-.ui-foot.ui-foot--float{position:fixed!important;right:16px;bottom:66px;width:auto;max-width:calc(100vw - 32px);padding:0;z-index:60;
+/* Floating variant - full-screen tools: the footer opens as a small panel from a button, bottom-right */
+.ui-foot.ui-foot--float{position:fixed!important;right:16px;bottom:66px;width:auto;max-width:calc(100vw - 32px);padding:0!important;z-index:60;
   opacity:0;visibility:hidden;transform:translateY(8px) scale(.98);transform-origin:bottom right;transition:opacity .2s,transform .2s,visibility .2s}
+.ui-foot.ui-foot--float::before{display:none}
 .ui-foot.ui-foot--float.ui-open{opacity:1;visibility:visible;transform:none}
-.ui-foot--float .ui-foot-in{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:18px 20px;border-radius:16px;
+.ui-foot--float .ui-foot-in{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:20px 22px;border-radius:16px;container-type:normal;
   border:1px solid color-mix(in srgb,currentColor 18%,transparent);background:var(--ui-panel,rgba(20,20,28,.88));
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 50px rgba(0,0,0,.35);text-align:left}
-.ui-foot--float .ui-foot-nav{justify-content:flex-start;gap:6px 18px}
+.ui-foot--float .ui-foot-kick{display:none}
+.ui-foot--float a.ui-foot-brand{font-size:44px;margin:0}
+.ui-foot--float .ui-foot-side{justify-items:start;gap:14px;padding:0}
+.ui-foot--float .ui-foot-nav,.ui-foot--float .ui-foot-act{justify-content:flex-start}
 .ui-foot-toggle{position:fixed;right:16px;bottom:16px;z-index:61;width:40px;height:40px;padding:7px;border-radius:12px;cursor:pointer;color:inherit;
   border:1px solid color-mix(in srgb,currentColor 22%,transparent);background:var(--ui-panel,rgba(20,20,28,.6));
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:.75;transition:opacity .2s,transform .2s}
 .ui-foot-toggle:hover,.ui-foot-toggle[aria-expanded="true"]{opacity:1;transform:translateY(-1px)}
 .ui-foot-toggle img{width:100%;height:100%;display:block;border-radius:6px}
-@media (max-width:720px){.ui-foot.ui-foot--float{right:12px;bottom:62px}.ui-foot-toggle{right:12px;bottom:12px}}
+@media (max-width:720px){
+  .ui-foot.ui-foot--float{right:12px;bottom:62px}.ui-foot-toggle{right:12px;bottom:12px}
+  .ui-foot--float .ui-foot-in{align-items:flex-start;text-align:left;padding:18px}
+  .ui-foot--float a.ui-foot-brand{font-size:38px}
+}
 
-/* Support link + social icons: one tidy row, everything centred on the same line */
-.ui-foot-nav{align-items:center!important;row-gap:10px!important}
-.ui-foot-nav a{line-height:28px!important}
-.ui-foot-nav a.ui-tip{display:inline-flex!important;align-items:center;gap:6px;opacity:.95!important;font-weight:600!important}
-.ui-foot-nav a.ui-tip svg{width:18px;height:18px;display:block;flex:none}
-.ui-foot-nav .ui-soc{display:inline-flex!important;align-items:center;gap:8px;padding-left:18px;margin-left:-4px;border-left:1px solid color-mix(in srgb,currentColor 22%,transparent)}
-.ui-foot-nav .ui-soc a{display:grid!important;place-items:center;width:28px!important;height:28px!important;line-height:0!important;border-radius:50%!important;border:1px solid color-mix(in srgb,currentColor 28%,transparent)!important;opacity:.75;transition:opacity .2s,background .2s}
-.ui-foot-nav .ui-soc a:hover{opacity:1;text-decoration:none;background:color-mix(in srgb,currentColor 10%,transparent)!important}
-.ui-foot-nav .ui-soc svg{width:14px;height:14px;display:block}
-@media (max-width:720px){.ui-foot-nav .ui-soc{flex-basis:100%;justify-content:center;border-left:0;padding-left:0;margin-left:0}}
-.ui-foot--float .ui-foot-nav .ui-soc{flex-basis:100%;justify-content:flex-start;border-left:0;padding-left:0;margin-left:0}
+/* Tool notes (disclaimers / credits that used to sit in each tool's own footer). Dec 14 2026 */
+.ui-disc{display:block;box-sizing:border-box;height:auto;overflow:visible;max-width:1180px;margin:40px auto 34px;padding:0 24px;position:relative;z-index:2;color:inherit;background:none;border:0;
+  font:400 12.5px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.01em;text-align:center;opacity:.72}
+.ui-disc p{margin:0 auto 6px;max-width:860px;font:inherit;color:inherit}
+.ui-disc p:last-of-type{margin-bottom:0}
+.ui-disc a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.ui-disc .privacy{display:flex;gap:8px;justify-content:center;align-items:flex-start}
+
+/* Scrollbars that follow each tool's theme. badge.js sets the colours (it skips tools that style their own). */
+html.ui-sb::-webkit-scrollbar,html.ui-sb *::-webkit-scrollbar{width:12px;height:12px;background:transparent}
+html.ui-sb::-webkit-scrollbar{background:var(--ui-sb-track)}
+html.ui-sb::-webkit-scrollbar-thumb,html.ui-sb *::-webkit-scrollbar-thumb{background:var(--ui-sb-thumb);border-radius:999px;border:3px solid transparent;background-clip:padding-box;min-height:40px}
+html.ui-sb::-webkit-scrollbar-thumb:hover,html.ui-sb *::-webkit-scrollbar-thumb:hover{background:var(--ui-sb-hover);border:3px solid transparent;background-clip:padding-box}
+html.ui-sb::-webkit-scrollbar-track,html.ui-sb *::-webkit-scrollbar-track{background:transparent}
+html.ui-sb::-webkit-scrollbar-corner,html.ui-sb *::-webkit-scrollbar-corner{background:transparent}
+@supports (-moz-appearance:none){html.ui-sb{scrollbar-color:var(--ui-sb-thumb) var(--ui-sb-track)}html.ui-sb *{scrollbar-color:var(--ui-sb-thumb) transparent}}
+
+/* "Jump" variant (full-screen tools that scroll): normal footer at the end of the page,
+   plus the small bottom-right button, which scrolls down to it. Dec 14 2026 */
+.ui-foot--jump ~ .ui-foot-toggle{transition:opacity .25s,transform .25s}
+.ui-foot-toggle.ui-foot-toggle--away{opacity:0!important;pointer-events:none;transform:translateY(8px)}
