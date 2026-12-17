@@ -50,6 +50,8 @@
       <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
       <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
       <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+      <symbol id="i-nocopy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/><path d="M3 3l18 18"/></symbol>
+      <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></symbol>
       <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
       <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
       <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
@@ -75,12 +77,10 @@
         <span class="logo-text">My<b>PDF</b></span>
       </a>
       <nav class="nav">
-        <a href="#tools-grid" data-scroll>All tools</a>
-        <a href="#pdf-to-word">PDF to Word</a>
-        <a href="#word-to-pdf">Word to PDF</a>
-        <a href="#merge">Merge</a>
-        <a href="#compress">Compress</a>
-        <a href="#sign">Sign</a>
+        <div class="nav-dd">
+          <button class="nav-ddb" type="button" aria-expanded="false" aria-controls="nav-ddm">All tools <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-ddm" id="nav-ddm"><a href="#tools-grid" data-scroll>See every tool</a></div>
+        </div>
       </nav>
       <button class="theme-toggle" id="theme-toggle" aria-label="Switch light/dark theme" title="Switch theme">
         <svg class="ic tt-sun"><use href="#i-sun"/></svg><svg class="ic tt-moon"><use href="#i-moon"/></svg>
@@ -209,6 +209,25 @@
             <div class="tc-top"><span class="tc-id">MOD_05</span><span class="tc-go"><svg class="ic"><use href="#i-arrow"/></svg></span></div>
             <div class="tool-icon"><svg class="ic"><use href="#i-sign"/></svg></div>
             <h3>Sign PDF</h3><p>Draw, type or upload a signature, then drag it into place on any page.</p>
+          </a>
+          <div class="tool-group">Security</div>
+          <a class="tool-card tilt reveal" href="#protect" style="--c1:#0ea5e9;--c2:#6366f1">
+            <div class="tc-glow"></div>
+            <div class="tc-top"><span class="tc-id">MOD_14</span><span class="tc-go"><svg class="ic"><use href="#i-arrow"/></svg></span></div>
+            <div class="tool-icon"><svg class="ic"><use href="#i-lock"/></svg></div>
+            <h3>Protect PDF</h3><p>Add a password, and block copying, printing or editing if you want.</p>
+          </a>
+          <a class="tool-card tilt reveal" href="#unlock" style="--c1:#14b8a6;--c2:#0ea5e9">
+            <div class="tc-glow"></div>
+            <div class="tc-top"><span class="tc-id">MOD_15</span><span class="tc-go"><svg class="ic"><use href="#i-arrow"/></svg></span></div>
+            <div class="tool-icon"><svg class="ic"><use href="#i-unlock"/></svg></div>
+            <h3>Unlock PDF</h3><p>Know the password? Save a copy that opens without it and has no limits.</p>
+          </a>
+          <a class="tool-card tilt reveal" href="#protect" data-preset="nocopy" style="--c1:#f43f5e;--c2:#a855f7">
+            <div class="tc-glow"></div>
+            <div class="tc-top"><span class="tc-id">MOD_16</span><span class="tc-go"><svg class="ic"><use href="#i-arrow"/></svg></span></div>
+            <div class="tool-icon"><svg class="ic"><use href="#i-nocopy"/></svg></div>
+            <h3>Disable copy &amp; paste</h3><p>Stop people from copying the text in your PDF. It still opens without a password.</p>
           </a>
         </div>
 
@@ -393,6 +412,54 @@
         <p class="tool-note">Compression turns each page into an optimised picture. That's what makes scans and photo PDFs much smaller.</p>
         <details class="tool-limits glass"><summary><svg class="ic"><use href="#i-info"/></svg> Limitations for this tool</summary>
           <ul><li>After compressing, text can no longer be selected, searched or copied, and links stop working.</li><li>PDFs that are mostly text may not get smaller, and can even get bigger. MyPDF tells you if that happens, so you can keep your original.</li><li>Password-protected PDFs aren't supported.</li></ul>
+        </details>
+      </section>
+
+      <section id="protect" class="view" hidden style="--c1:#0ea5e9;--c2:#6366f1">
+        <div class="tool-head"><span class="crumb">MOD_14 // SECURITY</span><h1><span class="grad-text">Protect</span> PDF</h1><p>Lock a PDF with a password and choose what people can do with it.</p></div>
+        <label class="dropzone" id="pr-drop">
+          <input type="file" id="pr-input" accept="application/pdf" hidden>
+          <div class="dz-ring"><svg class="ic"><use href="#i-up"/></svg></div>
+          <div class="dz-title">Select PDF file</div>
+          <div class="dz-sub">or drop a PDF here</div>
+        </label>
+        <div class="options glass" id="pr-options" hidden>
+          <span class="file-pill" id="pr-name"></span>
+          <label>Password<input type="password" id="pr-pw" autocomplete="new-password" spellcheck="false" minlength="4"></label>
+          <label>Type it again<input type="password" id="pr-pw2" autocomplete="new-password" spellcheck="false"></label>
+          <label class="inline"><input type="checkbox" id="pr-show"> Show password</label>
+          <label class="inline"><input type="checkbox" id="pr-open" checked> Ask for this password to open the file</label>
+          <p class="tool-note" id="pr-open-note" style="margin:0">Anyone who opens the file must type this password.</p>
+          <label class="inline"><input type="checkbox" id="pr-copy" checked> Block copying text</label>
+          <label class="inline"><input type="checkbox" id="pr-print"> Block printing</label>
+          <label class="inline"><input type="checkbox" id="pr-edit" checked> Block editing</label>
+          <button class="btn btn-primary" id="pr-go">Protect PDF</button>
+        </div>
+        <div class="result-bar" id="pr-result" hidden><span id="pr-sum"></span><button class="btn btn-primary" id="pr-dl">Download</button></div>
+        <p class="tool-note"><b>Write the password down.</b> MyPDF never sees or keeps it, so nobody can recover it for you. Files are locked with AES-256, the strongest standard PDF encryption.</p>
+        <details class="tool-limits glass"><summary><svg class="ic"><use href="#i-info"/></svg> Limitations for this tool</summary>
+          <ul><li>Copy, print and edit limits are honoured by PDF readers such as Adobe Acrobat, Chrome and Preview, but someone determined can still take a screenshot or retype the text.</li><li>Very old PDF readers (before 2008) may not open AES-256 files.</li><li>A PDF that already has a password must be unlocked first.</li></ul>
+        </details>
+      </section>
+
+      <section id="unlock" class="view" hidden style="--c1:#14b8a6;--c2:#0ea5e9">
+        <div class="tool-head"><span class="crumb">MOD_15 // SECURITY</span><h1><span class="grad-text">Unlock</span> PDF</h1><p>Remove the password from a PDF you can open, so you don't have to type it every time.</p></div>
+        <label class="dropzone" id="un-drop">
+          <input type="file" id="un-input" accept="application/pdf" hidden>
+          <div class="dz-ring"><svg class="ic"><use href="#i-up"/></svg></div>
+          <div class="dz-title">Select PDF file</div>
+          <div class="dz-sub">or drop a PDF here</div>
+        </label>
+        <div class="options glass" id="un-options" hidden>
+          <span class="file-pill" id="un-name"></span>
+          <label>Password<input type="password" id="un-pw" autocomplete="off" spellcheck="false"></label>
+          <label class="inline"><input type="checkbox" id="un-show"> Show password</label>
+          <button class="btn btn-primary" id="un-go">Unlock PDF</button>
+        </div>
+        <div class="result-bar" id="un-result" hidden><span id="un-sum"></span><button class="btn btn-primary" id="un-dl">Download</button></div>
+        <p class="tool-note">Type the password the file was locked with. MyPDF does not guess or crack passwords; it only removes a lock you already have the key to. Only unlock files you own or have permission to change.</p>
+        <details class="tool-limits glass"><summary><svg class="ic"><use href="#i-info"/></svg> Limitations for this tool</summary>
+          <ul><li>Without the right password the file can't be unlocked.</li><li>Files locked with digital certificates (not a password) aren't supported.</li></ul>
         </details>
       </section>
 
@@ -651,6 +718,8 @@
   <script src="config.js"></script>
   <script src="app.js"></script>
   <script src="tools.js"></script>
+  <script src="security.js"></script>
+  <script src="navmenu.js"></script>
   <script src="fx.js"></script>
 <!--deep--><section class="ui-deep" aria-label="Which PDF tool do I need?"><style>.ui-deep{position:relative;z-index:2;max-width:1080px;margin:40px auto;padding:32px;border-radius:18px;box-sizing:border-box;line-height:1.6;text-align:left;user-select:text;-webkit-user-select:text;font-size:15.5px}.ui-deep h2{font-size:22px;font-weight:700;margin:30px 0 12px;line-height:1.3;text-transform:none;letter-spacing:0}.ui-deep h2:first-of-type{margin-top:0}.ui-deep p{margin:0 0 14px;max-width:78ch}.ui-deep ul{margin:0 0 22px;padding-left:22px;display:grid;gap:6px}.ui-deep details{border-top:1px solid var(--dl);padding:12px 0}.ui-deep details:last-of-type{border-bottom:1px solid var(--dl)}.ui-deep summary{cursor:pointer;font-weight:600}.ui-deep details p{margin:6px 0 0}.ui-deep code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:rgba(127,127,127,.15);border-radius:6px;padding:1px 5px}.ui-deep a{color:inherit}@media (max-width:640px){.ui-deep{margin:24px 12px;padding:20px}}.ui-deep{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.13);color:#eceef6;--dl:rgba(255,255,255,.15)}</style><style>
 .vz{margin:6px 0 30px;display:grid;gap:12px}

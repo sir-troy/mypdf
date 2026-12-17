@@ -4,6 +4,16 @@ window.USEFUL_VERSION_LOG = {
   "app": "myPDF",
   "entries": [
     {
+      "version": "1.2",
+      "date": "2026-12-18",
+      "notes": [
+        "New: Protect PDF (password, block copying, printing or editing)",
+        "New: Unlock PDF (remove a password you know)",
+        "New: Disable copy & paste (blocks copying, opens without a password)",
+        "All tools now in one dropdown menu in the top bar"
+      ]
+    },
+    {
       "version": "1.1",
       "date": "2026-12-04",
       "notes": [
