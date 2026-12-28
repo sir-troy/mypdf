@@ -122,7 +122,8 @@
   var SOCIAL = [
     ["Facebook", "https://www.facebook.com/usefulindeed", "<path fill='currentColor' d='M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z'/>"],
     ["Instagram", "https://www.instagram.com/usefulindeed/", "<rect x='3.5' y='3.5' width='17' height='17' rx='5' fill='none' stroke='currentColor' stroke-width='1.9'/><circle cx='12' cy='12' r='3.9' fill='none' stroke='currentColor' stroke-width='1.9'/><circle cx='17.2' cy='6.8' r='1.2' fill='currentColor'/>"],
-    ["Telegram", "https://t.me/usefulindeed", "<path fill='currentColor' d='M20.7 4.3 2.9 11.2c-1 .4-1 1.6.1 1.9l4.4 1.4 1.7 5.3c.2.7 1.1.9 1.6.4l2.5-2.3 4.6 3.4c.6.4 1.4.1 1.6-.6l3-14.2c.2-.9-.7-1.6-1.7-1.2zM9.9 14.6l-.4 3.4-1.2-3.9 9.6-6.3-8 6.8z'/>"]
+    ["Telegram", "https://t.me/usefulindeed", "<path fill='currentColor' d='M20.7 4.3 2.9 11.2c-1 .4-1 1.6.1 1.9l4.4 1.4 1.7 5.3c.2.7 1.1.9 1.6.4l2.5-2.3 4.6 3.4c.6.4 1.4.1 1.6-.6l3-14.2c.2-.9-.7-1.6-1.7-1.2zM9.9 14.6l-.4 3.4-1.2-3.9 9.6-6.3-8 6.8z'/>"],
+    ["YouTube", "https://www.youtube.com/@UsefulIndeed", "<path fill='currentColor' fill-rule='evenodd' d='M5.6 5.2h12.8A3.6 3.6 0 0 1 22 8.8v6.4a3.6 3.6 0 0 1-3.6 3.6H5.6A3.6 3.6 0 0 1 2 15.2V8.8a3.6 3.6 0 0 1 3.6-3.6zM10 8.7v6.6l5.7-3.3z'/>"]
   ];
 
   // Full-screen tools: the footer lives in a small panel opened from a bottom-right button.
@@ -214,7 +215,7 @@
         var soc = document.createElement("span");
         soc.className = "ui-soc"; soc.setAttribute("aria-label", "useful-indeed on social media");
         soc.innerHTML = SOCIAL.map(function (x) {
-          return "<a class='ui-soc-" + ({ Facebook: "fb", Instagram: "ig", Telegram: "tg" })[x[0]] + "' href='" + x[1] + "' target='_blank' rel='noopener' aria-label='" + x[0] + "' title='" + x[0] + "'><svg viewBox='0 0 24 24' aria-hidden='true'>" + x[2] + "</svg></a>";
+          return "<a class='ui-soc-" + ({ Facebook: "fb", Instagram: "ig", Telegram: "tg", YouTube: "yt" })[x[0]] + "' href='" + x[1] + "' target='_blank' rel='noopener' aria-label='" + x[0] + "' title='" + x[0] + "'><svg viewBox='0 0 24 24' aria-hidden='true'>" + x[2] + "</svg></a>";
         }).join("");
         put(soc);
       }
