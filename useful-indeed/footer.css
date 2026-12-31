@@ -137,3 +137,6 @@ html.ui-sb::-webkit-scrollbar-corner,html.ui-sb *::-webkit-scrollbar-corner{back
    plus the small bottom-right button, which scrolls down to it. Dec 14 2026 */
 .ui-foot--jump ~ .ui-foot-toggle{transition:opacity .25s,transform .25s}
 .ui-foot-toggle.ui-foot-toggle--away{opacity:0!important;pointer-events:none;transform:translateY(8px)}
+
+/* smooth jumps on every page; a tool can still choose its own */
+@media (prefers-reduced-motion:no-preference){:where(html){scroll-behavior:smooth}}

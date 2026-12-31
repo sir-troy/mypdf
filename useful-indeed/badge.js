@@ -285,4 +285,34 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initScrollbars); else initScrollbars();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
+
+  // Smooth scrolling on every page (Dec 31 2026): endless animations stand still while they are off the screen,
+  // and glass panels that move with the page lose their blur (nothing to see behind them, but slow to draw).
+  function light() {
+    var IO = window.IntersectionObserver; if (!IO || !document.getAnimations) return;
+    var st = document.createElement("style");
+    st.textContent = "[data-ui-off],[data-ui-off]::before,[data-ui-off]::after{animation-play-state:paused!important}";
+    document.head.appendChild(st);
+    var map = new Map(), io = new IO(function (es) {
+      es.forEach(function (e) { (map.get(e.target) || []).forEach(function (t) { t.toggleAttribute("data-ui-off", !e.isIntersecting); }); });
+    }, { rootMargin: "250px 3000px" });
+    function pinned(t) { for (var n = 0; t && t !== document.body && n < 12; t = t.parentElement, n++) { var p = getComputedStyle(t).position; if (p === "fixed" || p === "sticky") return true; } return !t; }
+    function watch(t) {
+      if (!t || t.nodeType !== 1 || t.__uiw) return; t.__uiw = 1;
+      var box = t.ownerSVGElement ? (function (s) { while (s.ownerSVGElement) s = s.ownerSVGElement; return s; })(t) : t.parentElement;
+      if (!box || box === document.body || box === document.documentElement || pinned(t)) return;
+      if (map.has(box)) { map.get(box).push(t); io.unobserve(box); } else map.set(box, [t]);
+      io.observe(box);
+    }
+    function endless(a) { try { return a.effect && a.effect.getComputedTiming().iterations === Infinity ? a.effect.target : null; } catch (e) { return null; } }
+    function scan() { document.getAnimations().forEach(function (a) { watch(endless(a)); }); }
+    var later = 0; document.addEventListener("animationstart", function () { clearTimeout(later); later = setTimeout(scan, 400); }, true);
+    scan();
+    var idle = window.requestIdleCallback || function (f) { setTimeout(f, 300); };
+    idle(function () {
+      var L = [].filter.call(document.body.querySelectorAll("*"), function (e) { var b = getComputedStyle(e).backdropFilter; return b && b !== "none" && e.offsetWidth && !pinned(e); });
+      if (L.length > 2) L.forEach(function (e) { e.style.setProperty("backdrop-filter", "none"); e.style.setProperty("-webkit-backdrop-filter", "none"); });
+    });
+  }
+  if (document.readyState === "complete") light(); else window.addEventListener("load", light);
 })();
