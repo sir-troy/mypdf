@@ -14,6 +14,8 @@
   var KOFI = "https://ko-fi.com/usefulindeed"; // tip jar, shown in every footer
   var me = document.currentScript;
   var BASE = me && me.src ? me.src.replace(/[^\/]*$/, "") : "useful-indeed/";
+  // credits inside the files that the tools make (title, "Made with ...", album cover): see credit.js
+  if (!window.UICredit) { var cr = document.createElement("script"); cr.src = BASE + "credit.js"; document.head.appendChild(cr); }
   var LOG = window.USEFUL_VERSION_LOG || { app: document.title, entries: [] };
   var entries = (LOG.entries || []).slice();
   var latest = entries[0];
@@ -218,6 +220,14 @@
           return "<a class='ui-soc-" + ({ Facebook: "fb", Instagram: "ig", Telegram: "tg", YouTube: "yt" })[x[0]] + "' href='" + x[1] + "' target='_blank' rel='noopener' aria-label='" + x[0] + "' title='" + x[0] + "'><svg viewBox='0 0 24 24' aria-hidden='true'>" + x[2] + "</svg></a>";
         }).join("");
         put(soc);
+      }
+      // one bold text link above the copyright: opens the inquiry page in a new tab (Troy, Jan 1 2027)
+      var copy = foot.querySelector(".ui-foot-copy");
+      if (copy && !foot.querySelector(".ui-hire") && !/\/build(\.html)?$/.test(location.pathname)) {
+        var hire = document.createElement("a");
+        hire.className = "ui-hire"; hire.href = HUB + "/build.html"; hire.target = "_blank"; hire.rel = "noopener";
+        hire.textContent = "Need a website? I can build you one.";
+        copy.parentNode.insertBefore(hire, copy);
       }
       var y = foot.querySelector("[data-ui-year]");
       if (y) y.textContent = Math.max(2026, new Date().getFullYear());

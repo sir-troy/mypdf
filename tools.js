@@ -762,7 +762,7 @@ $('#p2w-go').onclick = async () => {
       }
     }
     say('Creating Word file…'); await nextFrame();
-    const blob = await D.Packer.toBlob(new D.Document({ creator: 'MyPDF', sections }));
+    const blob = await D.Packer.toBlob(new D.Document({ creator: 'MyPDF', description: 'Made with MyPDF, mypdf.useful-indeed.com', sections }));
     download(blob, baseName(p2wFile.name) + '.docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
     track(1, pdf.numPages, p2wFile.size);
     toast(switched ? 'Done! This PDF has no real text (likely a scan), so pages were kept as pictures.' : 'Your Word file is ready!');

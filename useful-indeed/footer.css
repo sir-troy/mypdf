@@ -72,6 +72,9 @@
 .ui-foot .ui-foot-ver:hover{opacity:1;border-color:currentColor!important}
 .ui-foot .ui-foot-ver::before{content:"";width:7px;height:7px;border-radius:50%;background:#16a34a;animation:uiFootPulse 2.4s infinite}
 @keyframes uiFootPulse{0%{box-shadow:0 0 0 0 #16a34a66}70%{box-shadow:0 0 0 6px #16a34a00}100%{box-shadow:0 0 0 0 #16a34a00}}
+/* text link to the "I can build you a website" page, above the copyright */
+.ui-foot a.ui-hire{display:block!important;width:fit-content;max-width:100%;background:none!important;border:0!important;box-shadow:none!important;padding:4px 0!important;margin:0!important;color:inherit!important;font:700 14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;text-decoration:underline!important;text-decoration-thickness:1.5px!important;text-underline-offset:3px!important}
+.ui-foot a.ui-hire:hover{text-decoration-thickness:3px!important}
 .ui-foot-copy{font:400 11.5px/1.4 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;opacity:.6}
 .ui-foot a:focus-visible,.ui-foot button:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:8px}
 @media (prefers-reduced-motion:reduce){.ui-foot *,.ui-foot *::before,.ui-foot *::after{animation:none!important;transition:none!important}}
